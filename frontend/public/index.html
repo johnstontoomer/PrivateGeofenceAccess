@@ -1,258 +1,364 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
-    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>⚖️ FHE Weight Trend — Zama FHEVM</title>
-    <style>
-      /* ========= Fresh, bright palette (distinct from earlier dark designs) ========= */
-      :root{
-        --bg:#faf7f2;           /* warm cream */
-        --ink:#101729;          /* near-black text */
-        --muted:#58627a;        /* slate */
-        --card:#ffffff;         /* pure white cards */
-        --stroke:#e7e4df;       /* light border */
-        --primary:#0ea5a4;      /* teal */
-        --primary-2:#22c55e;    /* mint */
-        --accent:#8b5cf6;       /* violet */
-        --warn:#fb923c;         /* orange */
-        --ok:#16a34a;           /* green */
-        --bad:#dc2626;          /* red */
-        --shadow:0 8px 30px rgba(16,23,41,.08);
-      }
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🛰️ Private Geofence Access (FHE • Zama)</title>
+  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
+  <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
+  <style>
+  /* =====================
+     DAYLIGHT STUDIO THEME (radically different)
+     Clean light layout · soft paper cards · playful stickers
+     ===================== */
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
-      *{margin:0;padding:0;box-sizing:border-box}
-      body{
-        font-family:"Inter",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-        color:var(--ink);
-        background:
-          radial-gradient(900px 600px at -10% -20%, rgba(142,221,220,.22), transparent 60%),
-          radial-gradient(800px 500px at 115% 10%, rgba(229,201,255,.35), transparent 55%),
-          repeating-linear-gradient( 90deg, rgba(16,23,41,.03), rgba(16,23,41,.03) 1px, transparent 1px, transparent 18px),
-          repeating-linear-gradient(  0deg, rgba(16,23,41,.025), rgba(16,23,41,.025) 1px, transparent 1px, transparent 18px),
-          var(--bg);
-        min-height:100vh;
-      }
+  :root{
+    --bg:#f7f8fb;
+    --paper:#ffffff;
+    --ink:#0f172a;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --accent:#0ea5e9;   /* sky */
+    --accent-2:#10b981; /* emerald */
+    --bad:#ef4444;
+    --good:#16a34a;
+    --radius:20px;
+    --shadow:0 12px 30px rgba(2,8,23,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif; color:var(--ink);
+    background:
+     radial-gradient(800px 600px at -10% -10%, rgba(14,165,233,.07), transparent 60%),
+     radial-gradient(900px 700px at 110% 10%, rgba(16,185,129,.07), transparent 60%),
+     linear-gradient(#f9fafb,#f7f8fb);
+    letter-spacing:.2px;
+  }
 
-      .page{max-width:1080px;margin:0 auto;padding:32px 16px 72px}
+  /* dotted blueprint grid */
+  body::before{content:""; position:fixed; inset:0; background-image:
+     radial-gradient(circle,#dbeafe 1px,transparent 1.5px);
+     background-size:22px 22px; opacity:.35; pointer-events:none;}
 
-      /* ===== Header (minimal) ===== */
-      header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
-      .brand{display:flex;gap:10px;align-items:center}
-      .brand h1{font-size:clamp(22px,3.2vw,30px);font-weight:900;letter-spacing:.2px}
-      .tag{padding:6px 10px;border-radius:999px;border:1px solid var(--stroke);background:#fff;color:var(--muted);font-weight:700}
+  .container{max-width:1100px;margin:0 auto;padding:32px 18px 80px}
 
-      /* ===== Layout: sidebar + main (distinct positioning) ===== */
-      .grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
-      @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:48px;height:48px;border-radius:14px;background:
+    conic-gradient(from 140deg, var(--accent), var(--accent-2), #60a5fa, var(--accent));
+    box-shadow:0 6px 20px rgba(14,165,233,.25); position:relative}
+  .logo::after{content:"";position:absolute;inset:8px;border-radius:10px;background:var(--paper);mix-blend-mode:screen;opacity:.7}
+  h1{margin:0;font-size:clamp(22px,3.2vw,34px);font-weight:800}
 
-      .card{background:var(--card);border:1px solid var(--stroke);border-radius:18px;box-shadow:var(--shadow);padding:18px}
-      .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.55px;color:var(--muted);margin-bottom:10px;font-weight:900}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:#eef6ff;color:#075985;font-weight:800}
+  .btn{appearance:none;border:0;cursor:pointer;padding:14px 18px;border-radius:999px;font-weight:800;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.primary{background:linear-gradient(180deg,#38bdf8,#0ea5e9); color:#fff; box-shadow:0 10px 20px rgba(14,165,233,.25)}
+  .btn.primary:hover:not(:disabled){transform:translateY(-2px)}
+  .btn.ghost{background:#ffffff;color:#0f172a;border:1px solid var(--line)}
 
-      /* Sidebar cards */
-      .side .card:not(:last-child){margin-bottom:18px}
-      .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid var(--stroke);background:#fff;color:var(--muted);font-weight:800}
-      .btn{appearance:none;border:0;cursor:pointer;padding:14px 16px;border-radius:12px;font-weight:900;letter-spacing:.3px;transition:transform .12s ease, box-shadow .18s ease}
-      .btn:active{transform:translateY(1px)}
-      .btn:disabled{opacity:.55;cursor:not-allowed}
-      .b-connect{background:linear-gradient(135deg,#a7f3d0,#86efac);color:#083a2a;box-shadow:var(--shadow)}
-      .b-action{background:linear-gradient(135deg,#c7d2fe,#8b5cf6);color:#20183c;box-shadow:var(--shadow)}
+  /* layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:960px){.grid{grid-template-columns:1.25fr .75fr}}
 
-      /* Main action card */
-      .row{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0}
-      .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
-      label{display:block;font-size:12px;color:var(--muted);margin:2px 2px 6px}
-      input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--stroke);background:#fff;color:var(--ink);font-size:18px;font-weight:800;outline:none;transition:border-color .2s ease, box-shadow .2s ease;text-align:center}
-      input:focus{border-color:#c4b5fd;box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:40px;transform:rotate(25deg);background:radial-gradient(120px 120px at 60% 40%, rgba(14,165,233,.15), transparent 60%)}
+  .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#334155}
 
-      .status{margin:8px 0 6px;padding:10px;border-radius:12px;border:1px dashed var(--stroke);background:#fff;color:var(--muted)}
-      .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .status{margin:12px 0 10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:#f9fafb;color:#374151;font-weight:700}
 
-      .result{margin-top:10px;padding:18px;border-radius:14px;border:1px solid var(--stroke);text-align:center;font-weight:900;font-size:22px;background:linear-gradient(180deg,#fff, #fafafa)}
-      .good{border-color:#86efac;color:var(--ok);background:linear-gradient(180deg,#ecfdf5,#f6fff9)}
-      .bad{border-color:#fecaca;color:var(--bad);background:linear-gradient(180deg,#fff1f2,#fff)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
 
-      footer{margin-top:18px;color:var(--muted);font-size:12px;display:flex;gap:12px;flex-wrap:wrap}
-      code{background:#fff;border:1px solid var(--stroke);padding:2px 6px;border-radius:6px;color:#4b5563}
-    </style>
-  </head>
-  <body>
-    <div class="page">
-      <header>
-        <div class="brand">
-          <span class="tag">ZAMA FHEVM</span>
-          <h1>FHE Weight Trend</h1>
+  .field label{display:block;font-size:12px;color:#475569;margin-bottom:6px;font-weight:700}
+  .field input{width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--line);background:#ffffff;color:var(--ink);font-size:16px;outline:none;transition:border-color .15s ease, box-shadow .15s ease}
+  .field input:focus{border-color:#22d3ee; box-shadow:0 0 0 4px rgba(34,211,238,.2)}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+  .result{margin-top:12px;padding:18px;border-radius:16px;border:1px solid var(--line);text-align:center;font-weight:900;font-size:18px;background:#ffffff}
+  .result.ok{border-color:#86efac; background:#f0fdf4; color:var(--good)}
+  .result.bad{border-color:#fecaca; background:#fef2f2; color:var(--bad)}
+
+  .tiny{font-size:12px;color:var(--muted)}
+  .debug{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;background:#0b1220;color:#e2e8f0;border:1px solid #0f1c33;border-radius:14px;padding:12px;max-height:260px;overflow:auto}
+
+  .hidden{display:none!important}
+  .loading{position:relative}
+  .loading::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;border:3px solid rgba(2,6,23,.25);border-top-color:#0ea5e9;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:translateY(-50%) rotate(1turn)}}
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="ribbon r1"></div>
+    <div class="ribbon r2"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Private Geofence Access</h1>
+          <div class="tiny">FHE • Zama Relayer SDK • Sepolia</div>
         </div>
-        <span class="pill">Network: <b>Sepolia</b></span>
-      </header>
+      </div>
+      <div class="actions">
+        <span class="pill" id="netPill">Network: <b>Sepolia</b></span>
+        <button id="connect" class="btn primary">🔗 Connect Wallet</button>
+      </div>
+    </header>
 
-      <section class="grid">
-        <!-- ===== Sidebar ===== -->
-        <aside class="side">
-          <div class="card">
-            <h2>Connect</h2>
-            <button id="btnConnect" class="btn b-connect" style="width:100%">🔗 Connect Wallet</button>
+    <section class="grid">
+      <!-- Left: geofence check -->
+      <div class="card">
+        <h2>Encrypted Access Check</h2>
+        <div id="status" class="status">Waiting for connection…</div>
+
+        <div class="row">
+          <div class="field">
+            <label>Latitude (decimal degrees)</label>
+            <input id="lat" type="number" inputmode="decimal" step="0.000001" placeholder="e.g., 51.5074" disabled />
           </div>
-
-          <div class="card">
-            <h2>Contract</h2>
-            <div class="row">
-              <label>Address</label>
-              <input id="ctrAddr" value="0xfbe76c2f2944e73816f23947961a0cbc610bf386" readonly />
-            </div>
-            <div class="row">
-              <label>KMS</label>
-              <input id="kmsAddr" value="0x1364cBBf2cDF5032C47d8226a6f6FBD2AFCDacAC" readonly />
-            </div>
+          <div class="field">
+            <label>Longitude (decimal degrees)</label>
+            <input id="lon" type="number" inputmode="decimal" step="0.000001" placeholder="e.g., -0.1278" disabled />
           </div>
+        </div>
 
-          <div class="card">
-            <h2>About</h2>
-            <div class="status">
-              Encrypt a <b>uint16</b> weight in the browser, submit, and read a public trend only:
-              <code>0=↓</code>, <code>1=→</code>, <code>2=↑</code>. Your exact weight stays private.
-            </div>
+        <div class="actions">
+          <button id="useLocation" class="btn ghost" disabled>📍 Use My Location</button>
+          <button id="check" class="btn primary" disabled>🛰️ Encrypt & Check</button>
+        </div>
+
+        <div id="result" class="result hidden">–</div>
+        <div class="tiny" style="margin-top:10px">Your coordinates are encrypted locally in the browser. The contract only receives ciphertexts and returns an encrypted access flag.</div>
+      </div>
+
+      <!-- Right: live contract info & debug -->
+      <div class="card">
+        <h2>Contract & Bounds</h2>
+        <div class="tiny" style="margin-bottom:10px">Deployed on Sepolia</div>
+        <div class="row" style="margin-bottom:10px">
+          <div class="field">
+            <label>Contract</label>
+            <input id="ctr" type="text" readonly value="0x53A4c847EbA14AeE9042d20C688e067817Fd2744" />
           </div>
-        </aside>
-
-        <!-- ===== Main ===== -->
-        <main>
-          <div class="card">
-            <h2>Submit Weight (Encrypted)</h2>
-            <div id="status" class="status">Waiting for connection…</div>
-
-            <div class="row-2">
-              <div>
-                <label>Current weight (0..65535)</label>
-                <input id="weight" type="number" min="0" max="65535" placeholder="e.g., 82" disabled />
-              </div>
-              <div>
-                <label>Units</label>
-                <input value="kg (display only)" disabled />
-              </div>
-            </div>
-
-            <div class="actions">
-              <button id="btnSubmit" class="btn b-action" disabled style="min-width:240px">⚡ Submit & Compare</button>
-            </div>
-
-            <div id="trend" class="result hidden">–</div>
+          <div class="field">
+            <label>Version</label>
+            <input id="ver" type="text" readonly value="–" />
           </div>
-        </main>
-      </section>
+        </div>
 
-      <footer>
-        <div>Contract: <code>0xfbe76c2f2944e73816f23947961a0cbc610bf386</code></div>
-        <div>KMS: <code>0x1364cBBf2cDF5032C47d8226a6f6FBD2AFCDacAC</code></div>
-      </footer>
-    </div>
+        <div class="row" style="margin-bottom:10px">
+          <div class="field">
+            <label>Scale</label>
+            <input id="scale" type="text" readonly value="–" />
+          </div>
+          <div class="field">
+            <label>Shifts (lat / lon)</label>
+            <input id="shifts" type="text" readonly value="–" />
+          </div>
+        </div>
 
-    <!-- Zama Relayer SDK (official) -->
-    <script type="module" crossorigin src="https://cdn.zama.ai/relayer-sdk-js/0.1.2/relayer-sdk-js.js"></script>
-    <!-- ethers v6 -->
-    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm"></script>
+        <div class="row">
+          <div class="field">
+            <label>Signed Bounds (lat)</label>
+            <input id="latBounds" type="text" readonly value="–" />
+          </div>
+          <div class="field">
+            <label>Signed Bounds (lon)</label>
+            <input id="lonBounds" type="text" readonly value="–" />
+          </div>
+        </div>
 
-    <script type="module">
-      import { BrowserProvider, Contract, getAddress } from "https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm";
-      import { initSDK, createInstance, SepoliaConfig } from "https://cdn.zama.ai/relayer-sdk-js/0.1.2/relayer-sdk-js.js";
+        <div style="margin-top:12px" class="tiny">Debug log</div>
+        <div id="debug" class="debug"></div>
+      </div>
+    </section>
+  </div>
 
-      // ====== Config ======
-      const CONTRACT_ADDRESS = "0xfbe76c2f2944e73816f23947961a0cbc610bf386"; // deployed FHEWeightTrend
-      const KMS_ADDRESS      = "0x1364cBBf2cDF5032C47d8226a6f6FBD2AFCDacAC";
-      const RELAYER_URL      = "https://relayer.testnet.zama.cloud";
-      const GATEWAY_URL      = "https://gateway.sepolia.zama.ai/";
+  <!-- Official Zama Relayer SDK (ESM) & ethers v6 -->
+  <script type="module" crossorigin src="https://cdn.zama.ai/relayer-sdk-js/0.1.2/relayer-sdk-js.js"></script>
+  <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm"></script>
 
-      // ====== ABI (only what's used) ======
-      const abi = [
-        { inputs:[ { name:"weightExt", type:"bytes32" }, { name:"proof", type:"bytes" } ], name:"submitWeight", outputs:[ { name:"", type:"bytes32" } ], stateMutability:"nonpayable", type:"function" },
-        { anonymous:false, inputs:[ { indexed:true, name:"user", type:"address" }, { indexed:false, name:"trendHandle", type:"bytes32" } ], name:"WeightSubmitted", type:"event" },
-      ];
+  <script type="module">
+    import { BrowserProvider, Contract } from "https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm";
+    import { initSDK, createInstance, SepoliaConfig } from "https://cdn.zama.ai/relayer-sdk-js/0.1.2/relayer-sdk-js.js";
 
-      // ====== DOM ======
-      const $ = (id) => document.getElementById(id);
-      const el = { btnConnect: $("btnConnect"), status: $("status"), weight: $("weight"), btnSubmit: $("btnSubmit"), trend: $("trend") };
-      let provider, signer, user, contract, relayer;
-      const setStatus = (t) => el.status.textContent = t;
-      const log = (m) => console.log(`[FHEWeightTrend] ${m}`);
-      const showTrend = (code) => {
-        const map = { 0: {text: "↓ DOWN", cls: "bad"}, 1: {text: "→ SAME", cls: ""}, 2: {text: "↑ UP", cls: "good"} };
-        const m = map[Number(code)] || { text: String(code), cls: "" };
-        el.trend.classList.remove("hidden","good","bad");
-        if (m.cls) el.trend.classList.add(m.cls);
-        el.trend.textContent = `Trend: ${m.text}`;
-      };
+    // ===== Helpers =====
+    const $ = (id)=>document.getElementById(id);
+    const log = (m)=>{ const d=$("debug"); d.textContent += `${new Date().toLocaleTimeString()}  ${m}\n`; d.scrollTop=d.scrollHeight; console.log(m); };
+    const setStatus = (t)=> $("status").textContent = t;
+    const setResult = (ok)=>{ const r=$("result"); r.classList.remove("hidden","ok","bad"); r.classList.add(ok?"ok":"bad"); r.textContent = ok? "✅ Access Granted" : "⛔ Access Denied"; };
+    const asFixed = (x,dec=6)=> Number(x).toFixed(dec);
 
-      // ====== Connect ======
-      async function connect(){
-        el.btnConnect.disabled = true;
-        try{
-          if(!window.ethereum) throw new Error("MetaMask not found");
-          const providerRaw = new BrowserProvider(window.ethereum);
-          await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0xaa36a7" }] });
-          await providerRaw.send("eth_requestAccounts", []);
-          const s = await providerRaw.getSigner();
-          const addr = await s.getAddress();
-          const net = await providerRaw.getNetwork();
-          if(net.chainId !== 11155111n) throw new Error("Please switch to Sepolia");
-          provider = providerRaw; signer = s; user = addr;
+    // ===== Constants =====
+    const CONTRACT_ADDRESS = "0x53A4c847EbA14AeE9042d20C688e067817Fd2744";
+    const ABI = [
+      { inputs: [], name: "VERSION", outputs: [{ type: "string" }], stateMutability: "view", type: "function" },
+      { inputs: [], name: "getSignedBounds", outputs: [ { type:"int64" }, { type:"int64" }, { type:"int64" }, { type:"int64" }, { type:"uint64" } ], stateMutability: "view", type: "function" },
+      { inputs: [], name: "getUnsignedShiftedBounds", outputs: [ { type:"uint64" }, { type:"uint64" }, { type:"uint64" }, { type:"uint64" }, { type:"uint64" }, { type:"uint64" } ], stateMutability: "view", type: "function" },
+      { inputs: [ { name:"latExtU", type:"bytes32" }, { name:"lonExtU", type:"bytes32" }, { name:"proof", type:"bytes" }], name: "checkAccess", outputs: [ { name:"access", type:"bytes32" } ], stateMutability: "nonpayable", type: "function" },
+      { anonymous:false, inputs:[ {indexed:true,name:"user",type:"address"}, {indexed:false,name:"resultHandle",type:"bytes32"} ], name:"AccessChecked", type:"event" }
+    ];
+    const SEPOLIA_HEX = "0xaa36a7"; // 11155111
+    const SEPOLIA_BIG = 11155111n;
 
-          setStatus(`Connected: ${user.slice(0,6)}…${user.slice(-4)}`);
-          [el.weight, el.btnSubmit].forEach(x => x.disabled = false);
+    // ===== State =====
+    let provider, signer, user, relayer, contract;
+    let SCALE = 0n, SHIFT_LAT = 0n, SHIFT_LON = 0n;
 
-          // Init Relayer SDK
-          await initSDK();
-          const relayerCfg = { ...SepoliaConfig, network: window.ethereum, relayerUrl: RELAYER_URL, gatewayUrl: GATEWAY_URL, debug: true };
-          const kmsCode = await provider.getCode(KMS_ADDRESS); if(kmsCode === "0x") throw new Error("KMS not found");
-          const ctrCode = await provider.getCode(CONTRACT_ADDRESS); if(ctrCode === "0x") throw new Error("Contract not found");
-          relayer = await createInstance(relayerCfg);
-          log("Relayer ready ✅");
+    // ===== UI bindings =====
+    const connectBtn = $("connect");
+    const checkBtn   = $("check");
+    const useLocBtn  = $("useLocation");
+    const latInput   = $("lat");
+    const lonInput   = $("lon");
 
-          // Contract
-          contract = new Contract(CONTRACT_ADDRESS, abi, signer);
-          log(`Contract initialized: ${CONTRACT_ADDRESS}`);
-        }catch(e){ setStatus(`❌ ${e.message}`); log(`connect error: ${e?.message||e}`); el.btnConnect.disabled=false; }
+    function enableInputs(){ [latInput, lonInput, checkBtn, useLocBtn].forEach(el=>el.disabled=false); }
+
+    async function ensureSepolia(){
+      if(!window.ethereum) throw new Error("MetaMask not found");
+      const chainIdHex = await window.ethereum.request({ method:"eth_chainId" });
+      if(BigInt(chainIdHex) !== SEPOLIA_BIG){
+        log(`Switching to Sepolia (current ${chainIdHex})…`);
+        try{ await window.ethereum.request({ method:"wallet_switchEthereumChain", params:[{ chainId: SEPOLIA_HEX }] }); }
+        catch(err){
+          if(err?.code === 4902){
+            await window.ethereum.request({ method:"wallet_addEthereumChain", params:[{ chainId: SEPOLIA_HEX, chainName:"Sepolia", nativeCurrency:{ name:"SepoliaETH", symbol:"SEP", decimals:18 }, rpcUrls:["https://sepolia.infura.io/v3/"], blockExplorerUrls:["https://sepolia.etherscan.io"] }] });
+          } else { throw err; }
+        }
       }
-      el.btnConnect.addEventListener("click", connect);
-      if(window.ethereum){ window.ethereum.on?.("chainChanged",()=>window.location.reload()); window.ethereum.on?.("accountsChanged",()=>window.location.reload()); }
+    }
 
-      // ====== Encrypt & Submit ======
-      el.btnSubmit.addEventListener("click", async () => {
-        try{
-          if(!signer || !relayer || !contract) throw new Error("Connect wallet first");
-          const w = parseInt(el.weight.value);
-          if(!(w >= 0 && w <= 65535)) throw new Error("Weight must be 0..65535");
+    async function connect(){
+      try{
+        connectBtn.classList.add("loading");
+        setStatus("Connecting wallet…");
+        await ensureSepolia();
+        provider = new BrowserProvider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        signer = await provider.getSigner();
+        user = await signer.getAddress();
+        const net = await provider.getNetwork();
+        if(net.chainId !== SEPOLIA_BIG) throw new Error("Please switch to Sepolia");
+        $("ctr").value = CONTRACT_ADDRESS;
+        $("ver").value = (await new Contract(CONTRACT_ADDRESS, ABI, provider).VERSION());
 
-          el.btnSubmit.disabled = true; setStatus("Encrypting & sending…"); el.trend.classList.add("hidden");
+        // Init Relayer SDK & instance
+        await initSDK();
+        relayer = await createInstance(SepoliaConfig);
+        log("Relayer ready");
 
-          // Encrypt euint16
-          const buf = relayer.createEncryptedInput(getAddress(CONTRACT_ADDRESS), getAddress(user));
-          if(typeof buf.add16 !== "function") throw new Error("SDK: add16() not available");
-          buf.add16(BigInt(w));
-          const { handles, inputProof } = await buf.encrypt();
-          const weightExt = handles[0];
-          const proof = inputProof;
-          log(`Encrypted weight → handle=${typeof weightExt === 'string' ? weightExt : '(bytes)'}; proofLen=${(proof?.length)||0}`);
+        // Contract instance (signer)
+        contract = new Contract(CONTRACT_ADDRESS, ABI, signer);
 
-          const tx = await contract.submitWeight(weightExt, proof, { gasLimit: 1_000_000 });
-          log(`txHash: ${tx.hash}`);
-          const receipt = await tx.wait();
+        // Load bounds & shifts
+        const signed = await contract.getSignedBounds();
+        const shifted = await contract.getUnsignedShiftedBounds();
+        const [latMin, latMax, lonMin, lonMax, scale] = signed.map(v => (typeof v === 'bigint' ? v : BigInt(v)));
+        const [latMinU, latMaxU, lonMinU, lonMaxU, sLat, sLon] = shifted.map(v => (typeof v === 'bigint' ? v : BigInt(v)));
+        SCALE = scale; SHIFT_LAT = sLat; SHIFT_LON = sLon;
 
-          let trendHandle;
-          for(const lg of receipt.logs){
-            try{ const p = contract.interface.parseLog(lg); if(p && p.name === "WeightSubmitted"){ trendHandle = p.args.trendHandle; break; } }catch{}
-          }
-          if(!trendHandle) throw new Error("Trend handle not found in receipt");
+        $("scale").value = SCALE.toString();
+        $("shifts").value = `${SHIFT_LAT.toString()} / ${SHIFT_LON.toString()}`;
+        $("latBounds").value = `${Number(latMin)/Number(SCALE)} … ${Number(latMax)/Number(SCALE)}`;
+        $("lonBounds").value = `${Number(lonMin)/Number(SCALE)} … ${Number(lonMax)/Number(SCALE)}`;
 
-          const out = await relayer.publicDecrypt([trendHandle]);
-          const code = Array.isArray(out) ? out[0] : (out[trendHandle] ?? out[String(trendHandle)]);
-          const n = (typeof code === 'bigint') ? Number(code) : Number(code||0);
-          showTrend(n);
-          setStatus("✅ Done");
-        }catch(e){ setStatus(`❌ ${e.message}`); log(`submit error: ${e?.message||e}`); }
-        finally{ el.btnSubmit.disabled = false; }
-      });
-    </script>
-  </body>
+        setStatus(`Connected: ${user.slice(0,6)}…${user.slice(-4)}`);
+        enableInputs();
+        connectBtn.disabled = true; connectBtn.textContent = `Connected · ${user.slice(0,6)}…${user.slice(-4)}`;
+
+        // listeners
+        if(window.ethereum?.on){
+          window.ethereum.on("chainChanged", ()=>window.location.reload());
+          window.ethereum.on("accountsChanged", ()=>window.location.reload());
+        }
+      }catch(e){
+        console.error(e); setStatus(`❌ ${e.message}`);
+      }finally{ connectBtn.classList.remove("loading"); }
+    }
+
+    connectBtn.addEventListener('click', connect);
+
+    // Geolocation helper
+    useLocBtn.addEventListener('click', async ()=>{
+      if(!navigator.geolocation){ setStatus('❌ Geolocation not supported'); return; }
+      setStatus('Fetching device location…');
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const { latitude, longitude } = pos.coords;
+        latInput.value = asFixed(latitude);
+        lonInput.value = asFixed(longitude);
+        setStatus('Location filled. Ready to encrypt.');
+      }, err=>{ setStatus(`❌ ${err.message}`); }, { enableHighAccuracy:true, timeout:8000, maximumAge:30000 });
+    });
+
+    // Main flow: encrypt -> call -> parse event -> decrypt
+    checkBtn.addEventListener('click', async ()=>{
+      try{
+        if(!relayer || !contract || !SCALE) throw new Error('Not connected');
+        const latDeg = parseFloat(latInput.value); const lonDeg = parseFloat(lonInput.value);
+        if(!Number.isFinite(latDeg) || !Number.isFinite(lonDeg)) throw new Error('Enter valid coordinates');
+        if(latDeg < -90 || latDeg > 90) throw new Error('Latitude must be between -90 and 90');
+        if(lonDeg < -180 || lonDeg > 180) throw new Error('Longitude must be between -180 and 180');
+
+        checkBtn.classList.add('loading');
+        setStatus('Encrypting coordinates…');
+
+        // Scale to integers
+        const latScaled = BigInt(Math.round(latDeg * Number(SCALE)));
+        const lonScaled = BigInt(Math.round(lonDeg * Number(SCALE)));
+
+        // Unsigned shift
+        const latU = latScaled + SHIFT_LAT;
+        const lonU = lonScaled + SHIFT_LON;
+        if(latU < 0n || lonU < 0n) throw new Error('Shift underflow');
+
+        log(`Scaled lat=${latScaled} lon=${lonScaled} | shifted U: ${latU} / ${lonU}`);
+
+        // Register encrypted inputs (two euint64 values)
+        const buf = relayer.createEncryptedInput(CONTRACT_ADDRESS, await signer.getAddress());
+        buf.add64(latU);
+        buf.add64(lonU);
+        const { handles, inputProof } = await buf.encrypt();
+        log(`Handles ready, proof length=${inputProof.length}`);
+
+        setStatus('Sending tx…');
+        const tx = await contract.checkAccess(handles[0], handles[1], inputProof, { gasLimit: 3_000_000 });
+log(`txHash: ${tx.hash}`);
+
+// wait for mining and get a filled receipt
+const receipt = await tx.wait();
+if (!receipt || !receipt.logs) throw new Error('Receipt not available yet');
+
+// extract result handle from AccessChecked event
+let resultHandle = null;
+for (const lg of receipt.logs) {
+  try {
+    const parsed = contract.interface.parseLog(lg);
+    if (parsed && parsed.name === 'AccessChecked') {
+      resultHandle = parsed.args.resultHandle;
+      break;
+    }
+  } catch {}
+}
+if (!resultHandle) throw new Error('Result handle not found in receipt');
+        log(`Result handle: ${resultHandle}`);
+
+        setStatus('Decrypting access flag…');
+        const out = await relayer.publicDecrypt([resultHandle]);
+        // SDK may return array or map
+        const val = Array.isArray(out) ? out[0] : (out[resultHandle] ?? out[String(resultHandle)]);
+        const ok = (typeof val === 'bigint') ? (val === 1n) : (Number(val) === 1);
+        setResult(ok);
+        setStatus('Done');
+      }catch(e){ console.error(e); setStatus(`❌ ${e.message}`); }
+      finally{ checkBtn.classList.remove('loading'); }
+    });
+  </script>
+</body>
 </html>
